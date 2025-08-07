@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lic. Julieta Campos – Fisioterapia en Miraflores</title>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter&family=Playfair+Display&display=swap" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f0e5d8;
+      color: #4A3A2C;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+    }
+
+    .hero-image {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.5);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: white;
+      max-width: 90%;
+      padding: 20px;
+    }
+
+    .hero-overlay h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .hero-overlay h2 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+    }
+
+    .hero-overlay p {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+
+    /* BOTÓN WHATSAPP */
+    .btn-whatsapp {
+      display: inline-block;
+      margin-top: 1rem;
+      background-color: #4A3A2C;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #a74640;
+    }
+
+    /* SOBRE MÍ */
+    .sobre-mi {
+      background-color: #f9f4ef;
+      padding: 60px 20px;
+    }
+
+    .sobre-mi .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .sobre-mi-img img {
+      max-width: 400px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .sobre-mi-info {
+      max-width: 500px;
+    }
+
+    .sobre-mi-info ul {
+      list-style-type: disc;
+      padding-left: 20px;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    /* SERVICIOS */
+    .servicios {
+      padding: 4rem 1rem;
+      background-color: #fff;
+      text-align: center;
+    }
+
+    .cajas-servicios {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 2rem;
+    margin-top: 2rem;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    }
+
+    @media (max-width: 768px) {
+    .cajas-servicios {
+        grid-template-columns: 1fr; 
+    }
+    }
+
+    .caja {
+      background-color: white;
+      border: 1px solid #E0D5C9;
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 300px;
+      min-width: 260px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+
+    .caja.beige {
+      background-color: #EDE1D4;
+    }
+
+    .caja.oscura {
+      background-color: #4A3A2C;
+      color: white;
+    }
+
+    .caja .numero {
+      color: #cf5c5c;
+      font-size: 2.5rem;
+      font-weight: bold;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    /* GALERÍA */
+    .galeria {
+      padding: 4rem 1rem;
+      background-color: #f8f6f4;
+      text-align: center;
+    }
+
+    .galeria-contenedor {
+      position: relative;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .galeria-scroll {
+      display: flex;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      gap: 1rem;
+      padding: 1rem 2rem;
+    }
+
+    .galeria-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .galeria-scroll img {
+      height: 300px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .flecha {
+      background-color: #4A3A2C;
+      color: white;
+      border: none;
+      font-size: 2rem;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+    }
+
+    .flecha.izq {
+      left: 10px;
+    }
+
+    .flecha.der {
+      right: 10px;
+    }
+
+    /* UBICACIÓN */
+    .ubicacion {
+      background-color: #f9f4ef;
+      padding: 60px 20px;
+    }
+    .ubicacion .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    } 
+
+    .ubicacion-info {
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    justify-content: center;
+    }
+
+    .ubicacion-img img {
+      max-width: 400px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    /* FRASE FINAL */
+    .frase-final {
+      background-color: #fefaf7;
+      padding: 60px 40px;
+      width: 100vw;
+      margin-left: calc(-50vw + 50%);
+      display: flex;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .frase-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      width: 100%;
+      align-items: start;
+      justify-content: center;
+    }
+
+    .frase-container > div {
+      text-align: left;
+    }
+
+    .frase-logo img {
+      max-width: 180px;
+    }
+
+    .frase-texto h3 {
+      font-size: 1.5rem;
+      color: #572c2c;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .frase-texto p {
+      font-style: italic;
+      margin-top: 8px;
+      color: #555;
+    }
+
+    .frase-links ul,
+    .frase-legales ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .frase-links li,
+    .frase-legales li {
+      margin-bottom: 8px;
+    }
+
+    .frase-links a,
+    .frase-legales a {
+      text-decoration: none;
+      color: #333;
+      font-size: 0.95rem;
+    }
+
+    .frase-social a img {
+      width: 28px;
+      margin-right: 10px;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #4A3A2C;
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero-overlay h1 {
+        font-size: 2rem;
+      }
+      .hero-overlay h2 {
+        font-size: 1.2rem;
+      }
+      .hero-overlay p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-image">
+      <img src="assets/images/fisio-principal.jpg" alt="Lic. Julieta Campos con paciente" />
+      <div class="hero-overlay"  data-aos="fade-up" data-aos-duration="1200">
+        <h1>Lic. Julieta Campos</h1>
+        <h2>Fisioterapeuta en Miraflores</h2>
+        <p>Recupera tu movilidad y bienestar con un enfoque humano, personalizado y clínico.</p>
+        <a href="https://wa.me/51987654321" class="btn-whatsapp" target="_blank">Agendar cita por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre mí -->
+  <section class="sobre-mi" data-aos="fade-right" data-aos-duration="1000">
+    <div class="container">
+      <div class="sobre-mi-img">
+        <img src="assets/images/julieta-formal.jpg" alt="Lic. Julieta Campos" />
+      </div>
+      <div class="sobre-mi-info" data-aos="fade-left" data-aos-duration="1000">
+        <h2>Lic. Julieta Campos</h2>
+        <h3>Fisioterapeuta especializada en salud musculoesquelética</h3>
+        <ul>
+          <li>Graduada en Fisioterapia - <strong>Universidad de São Paulo (USP)</strong></li>
+          <li>Maestría en Rehabilitación Física – <strong>King’s College London</strong></li>
+          <li>Certificada en Pilates clínico y reeducación postural global (RPG)</li>
+          <li>Experiencia en hospitales y clínicas de Europa y América Latina</li>
+          <li>Más de 10 años de experiencia en recuperación post-lesiones y terapia manual</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section class="servicios">
+    <h2>¿Qué puedo hacer por ti?</h2>
+    <div class="cajas-servicios">
+      <div class="caja" data-aos="zoom-in" data-aos-delay="100">
+        <div class="numero">01</div>
+        <h3>Terapia Manual Integrativa</h3>
+        <p>Evaluación física y tratamiento con técnicas de liberación miofascial, movilización articular y estiramientos terapéuticos.</p>
+      </div>
+      <div class="caja beige" data-aos="zoom-in" data-aos-delay="200">
+        <div class="numero">02</div>
+        <h3>Reeducación Postural Global (RPG)</h3>
+        <p>Corrige hábitos posturales crónicos mediante ejercicios de elongación, respiración y conciencia corporal profunda.</p>
+      </div>
+      <div class="caja oscura" data-aos="zoom-in" data-aos-delay="300">
+        <div class="numero">03</div>
+        <h3>Rehabilitación Funcional</h3>
+        <p>Recuperación progresiva después de lesiones deportivas, cirugías o disfunciones neuromusculares, con enfoque personalizado.</p>
+      </div>
+      <div class="caja" data-aos="zoom-in" data-aos-delay="400">
+        <div class="numero">04</div>
+        <h3>Rutinas de Movilidad y Autocuidado</h3>
+        <p>Aprende ejercicios simples para incorporar en casa o en el trabajo, mejorando tu movilidad, respiración y bienestar diario de acuerdo con tus necesidades.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galería -->
+  <section class="galeria">
+    <h2>Galería</h2>
+    <div class="galeria-contenedor">
+      <button class="flecha izq" onclick="scrollGaleria(-1)">‹</button>
+      <div class="galeria-scroll" id="galeria" data-aos="fade-up" data-aos-duration="1000">
+        <img src="assets/images/galeria1.jpg" alt="foto 1" />
+        <img src="assets/images/galeria2.jpg" alt="foto 2" />
+        <img src="assets/images/galeria3.jpg" alt="foto 3" />
+        <img src="assets/images/galeria4.jpg" alt="foto 4" />
+        <img src="assets/images/galeria5.jpg" alt="foto 5" />
+        <img src="assets/images/galeria6.jpg" alt="foto 6" />
+        <img src="assets/images/galeria7.jpg" alt="foto 7" />
+      </div>
+      <button class="flecha der" onclick="scrollGaleria(1)">›</button>
+    </div>
+  </section>
+
+  <!-- Ubicación -->
+  <section class="ubicacion">
+    <div class="container">
+      <div class="ubicacion-content">
+        <div class="ubicacion-img" data-aos="fade-right" data-aos-duration="1000">
+          <img src="assets/images/ubicacion.jpg" alt="Foto de la clínica en Miraflores">
+        </div>
+        <div class="ubicacion-info" data-aos="fade-right" data-aos-duration="1000">
+          <h2>¿Dónde nos encontramos?</h2>
+          <p><strong>Dirección:</strong><br>
+            Clínica Julieta Campos<br>
+            Calle Los Jazmines 243, Miraflores<br>
+            Lima - Perú
+          </p>
+          <p><strong>Teléfonos:</strong><br>
+            (01) 345-6789<br>
+            +51 987 654 321
+          </p>
+          <a href="https://wa.me/51987654321" class="btn-whatsapp">Agendar consulta por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Frase Final -->
+  <section class="frase-final">
+    <div class="frase-container" data-aos="fade-up" data-aos-duration="1000">
+      <div class="frase-logo"> 
+        <img src="assets/images/logo-julieta.png" alt="Logo Julieta Campos" />
+      </div>
+      <div class="frase-texto">
+        <h3>Transformo vidas,<br><span>cuidando con presencia</span></h3>
+        <p>– Lic. Julieta Campos</p>
+      </div>
+      <div class="frase-links">
+        <h4>Navega por la página</h4>
+        <ul>
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#">Servicios</a></li>
+          <li><a href="#">Galería</a></li>
+          <li><a href="#">Ubicación</a></li>
+        </ul>
+      </div>
+      <div class="frase-legales">
+        <h4>Términos legales</h4>
+        <ul>
+          <li><a href="#">Política de Privacidad</a></li>
+          <li><a href="#">Términos y Condiciones</a></li>
+        </ul>
+      </div>
+      <div class="frase-social">
+        <h4>Redes Sociales</h4>
+        <a href="https://facebook.com" target="_blank"><img src="assets/icons/facebook.png" alt="Facebook" /></a>
+        <a href="https://instagram.com" target="_blank"><img src="assets/icons/instagram.png" alt="Instagram" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Julieta Campos · Fisioterapia Profesional</p>
+    <p><a href="#" style="color: white; text-decoration: underline;">Términos y condiciones</a></p>
+  </footer>
+
+  <script>
+    function scrollGaleria(direccion) {
+      const galeria = document.getElementById('galeria');
+      const ancho = galeria.offsetWidth;
+      galeria.scrollLeft += direccion * (ancho * 0.7);
+    }
+  </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1200,
+            once: true,
+            easing: 'ease-in-out',
+        });
+</script>
+</body>
+</html>
